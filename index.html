@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PR Catering Services | Premium Catering</title>
+
+    <meta name="description" content="PR Catering Services offers delicious catering for weddings, birthday parties, family functions and corporate events.">
+
+    <meta name="keywords" content="PR Catering Services, wedding catering, birthday catering, Indian food catering">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER SECTION -->
+    <header>
+
+        <div class="top-header">
+
+            <!-- LOGO AND BRAND NAME -->
+            <a href="index.html" class="logo">
+
+                <img src="images/PRlogo.png"
+                     alt="PR Catering Services Logo">
+
+                <div class="brand-name">
+                    <h2>PR CATERING SERVICES</h2>
+                </div>
+
+            </a>
+
+            <!-- CONTACT INFORMATION -->
+            <div class="contact-info">
+
+                <a href="tel:+919500113637">
+                    <i class="fas fa-phone"></i>
+                    95001 13637
+                </a>
+
+                <a href="https://wa.me/917200055608"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                    72000 55608
+                </a>
+
+                <a href="mailto:prcateringservices@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                    prcateringservices@gmail.com
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION SECTION -->
+        <nav>
+
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="review.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="welcome-text">
+                WELCOME TO PR CATERING SERVICES
+            </span>
+
+            <h1>
+                Every Occasion
+                <br>
+                Deserves <span>Delicious Food</span>
+            </h1>
+
+            <h3 class="tamil-tagline">
+                அன்போடு சமைத்து, அக்கறையோடு பரிமாறுகிறோம்!
+            </h3>
+
+            <p>
+                Making your celebrations memorable with delicious food,
+                exceptional service and unforgettable hospitality.
+
+                From weddings to birthday parties and corporate events,
+                we make every occasion special.
+            </p>
+
+            <div class="buttons">
+
+                <button type="button"
+                        class="primary-btn"
+                        id="openBooking">
+
+                    Book Your Catering
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+                <a href="menu.html" class="secondary-btn">
+                    Explore Our Menu
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BOOKING POPUP -->
+    <div class="booking-overlay" id="bookingPopup">
+
+        <div class="booking-popup">
+
+            <button type="button"
+                    class="popup-close"
+                    id="closeBooking"
+                    aria-label="Close popup">
+                &times;
+            </button>
+
+            <div class="popup-heading">
+
+                <span>PR CATERING SERVICES</span>
+
+                <h2>Book Your Catering</h2>
+
+                <p>
+                    Tell us about your special occasion.
+                    We will contact you.
+                </p>
+
+            </div>
+
+            <!-- BOOKING FORM -->
+            <form id="bookingForm">
+
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+
+                    <input type="text"
+                           id="customerName"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Contact Number *</label>
+
+                    <input type="tel"
+                           id="customerPhone"
+                           placeholder="Enter 10 digit mobile number"
+                           maxlength="10"
+                           pattern="[6-9][0-9]{9}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventType">Event Type</label>
+
+                    <select id="eventType">
+                        <option value="">Select your event</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Birthday Function">Birthday Function</option>
+                        <option value="Corporate Event">Corporate Event</option>
+                        <option value="Family Function">Family Function</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="eventDate">Event Date</label>
+
+                        <input type="date" id="eventDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guestCount">Number of Guests</label>
+
+                        <input type="number"
+                               id="guestCount"
+                               placeholder="Guest count"
+                               min="1">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="customerMessage">Additional Details</label>
+
+                    <textarea id="customerMessage"
+                              placeholder="Tell us your requirements"
+                              rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="popup-submit">
+                    Submit Enquiry
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+
+            </form>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="booking-success" id="bookingSuccess">
+
+                <h2>Thank You!</h2>
+
+                <p>
+                    Your enquiry is ready.
+                    Please send the WhatsApp message to complete
+                    your enquiry.
+                </p>
+
+                <p>Our team will contact you.</p>
+
+                <button type="button" id="successClose">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="intro">
+
+        <span class="section-tag">
+            WELCOME TO OUR WORLD
+        </span>
+
+        <h2>Good Food. Great Memories.</h2>
+
+        <p>
+            At PR Catering Services, we believe every celebration
+            deserves exceptional food.
+
+            We bring flavour, quality and happiness to every event
+            we serve.
+        </p>
+
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer>
+
+        <p>
+            &copy; 2026 PR Catering Services.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
