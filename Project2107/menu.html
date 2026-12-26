@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,101 +9,323 @@
 
     <link rel="stylesheet" href="css/style.css">
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
     <style>
-        /* Menu Categories */
+        /* MENU HERO */
 
-        .menu {
-            padding: 50px 8%;
+        .menu-hero {
+            background:
+                linear-gradient(90deg, rgba(42,3,15,.90), rgba(74,7,23,.72)),
+                url("images/banner.jpg") center/cover no-repeat;
+            min-height: 220px;
+            padding: 55px 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             text-align: center;
-            background: #fffaf3;
+            color: #FFF9F0;
         }
 
-        .menu h2 {
-            font-size: 32px;
-            color: #7b241c;
-            margin-bottom: 10px;
+        .menu-hero .eyebrow {
+            color: #D4AF5A;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
         }
 
-        .menu-subtitle {
-            color: #666;
-            margin-bottom: 35px;
-            font-size: 17px;
+        .menu-hero h1 {
+            color: #FFF9F0;
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            margin: 10px 0;
         }
 
-        .menu-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .menu-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-            padding-bottom: 25px;
-            transition: transform 0.3s ease;
-        }
-
-        .menu-card:hover {
-            transform: translateY(-6px);
-        }
-
-        .menu-card img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .menu-card h3 {
-            font-size: 25px;
-            color: #7b241c;
-            margin: 20px 0 10px;
-        }
-
-        .menu-card p {
-            color: #555;
-            font-size: 15px;
-            line-height: 1.6;
-            padding: 0 15px;
-            min-height: 48px;
-        }
-
-        .menu-btn {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 12px 25px;
-            background: #a93226;
+        .menu-hero p {
             color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: background 0.3s ease;
+            font-size: 15px;
         }
 
-        .menu-btn:hover {
-            background: #7b241c;
+        /* MENU SECTION */
+
+        .food-menu-section {
+            background: #FFF9F0;
+            padding: 58px 6% 70px;
         }
 
-        /* Mobile Responsive */
+        .food-menu-heading {
+            text-align: center;
+            margin-bottom: 34px;
+        }
 
-        @media (max-width: 768px) {
-            .menu-container {
+        .food-menu-heading .small-title {
+            color: #A67C29;
+            letter-spacing: 2.5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .food-menu-heading h2 {
+            color: #4A0717;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .food-menu-heading p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* LEGEND */
+
+        .menu-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.veg {
+            background: #39834a;
+        }
+
+        .legend-dot.nonveg {
+            background: #b53a32;
+        }
+
+        /* THREE MENU BOXES */
+
+        .food-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .food-menu-card {
+            background: white;
+            border: 1px solid rgba(166,124,41,.38);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(74,7,23,.09);
+            display: flex;
+            flex-direction: column;
+            transition: .3s ease;
+        }
+
+        .food-menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 30px rgba(74,7,23,.15);
+        }
+
+        /* BOX HEADER */
+
+        .food-menu-card-header {
+            background: linear-gradient(135deg,#4A0717,#6B1028);
+            color: #FFF9F0;
+            text-align: center;
+            padding: 23px 15px 19px;
+            border-bottom: 3px solid #D4AF5A;
+        }
+
+        .meal-icon {
+            width: 53px;
+            height: 53px;
+            display: grid;
+            place-items: center;
+            margin: auto auto 9px;
+            border: 1px solid #D4AF5A;
+            border-radius: 50%;
+            color: #D4AF5A;
+            font-size: 22px;
+        }
+
+        .food-menu-card-header h3 {
+            color: #D4AF5A;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin: 0 0 4px;
+        }
+
+        .food-menu-card-header p {
+            color: #f7e9d0;
+            font-size: 11px;
+        }
+
+        /* SCROLLABLE MENU */
+
+        .food-menu-scroll {
+            height: 510px;
+            overflow-y: auto;
+            padding: 19px 20px 22px;
+            scrollbar-width: thin;
+            scrollbar-color: #A67C29 #f4ead9;
+        }
+
+        .food-menu-scroll::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .food-menu-scroll::-webkit-scrollbar-track {
+            background: #f4ead9;
+        }
+
+        .food-menu-scroll::-webkit-scrollbar-thumb {
+            background: #A67C29;
+            border-radius: 10px;
+        }
+
+        .menu-group-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #4A0717;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 5px 0 10px;
+        }
+
+        .menu-group-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #ead9b9;
+        }
+
+        .menu-items {
+            list-style: none;
+            margin: 0 0 20px;
+            padding: 0;
+        }
+
+        .menu-items li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px dashed #eee2cf;
+            color: #45403d;
+            font-size: 13px;
+        }
+
+        .item-name {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .food-mark {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+            display: inline-grid;
+            place-items: center;
+            border: 1px solid currentColor;
+            border-radius: 2px;
+        }
+
+        .food-mark::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .food-mark.veg {
+            color: #39834a;
+        }
+
+        .food-mark.nonveg {
+            color: #b53a32;
+        }
+
+        .item-tag {
+            font-size: 9px;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 3px 7px;
+            flex-shrink: 0;
+        }
+
+        .item-tag.veg {
+            color: #28683a;
+            background: #eaf5ec;
+        }
+
+        .item-tag.nonveg {
+            color: #9c2f29;
+            background: #faeae8;
+        }
+
+        .menu-note {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 28px;
+        }
+
+        .menu-note i {
+            color: #A67C29;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1050px) {
+            .food-menu-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 680px) {
+            .menu-hero {
+                min-height: 180px;
+                padding: 42px 5%;
+            }
+
+            .menu-hero h1 {
+                font-size: 32px;
+            }
+
+            .food-menu-section {
+                padding: 42px 5%;
+            }
+
+            .food-menu-grid {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
 
-            .menu-card img {
-                height: 230px;
+            .food-menu-scroll {
+                height: 390px;
             }
-        }
 
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .menu-container {
-                grid-template-columns: repeat(2, 1fr);
+            .food-menu-heading h2 {
+                font-size: 28px;
             }
         }
     </style>
@@ -110,148 +333,259 @@
 
 <body>
 
-<!-- Header -->
+<!-- HEADER -->
 
 <header>
 
     <div class="top-header">
 
-        <div class="logo">
-            <h2>🍽️ PR Catering Services</h2>
-        </div>
+        <a class="logo" href="index.html">
+            <img src="images/PRlogo.png" alt="PR Catering Logo">
+
+            <div class="brand-name">
+                <h2>PR CATERING SERVICES</h2>
+                <p>மணக்கும் சமையல்… மனம் நிறைக்கும் விருந்து!</p>
+            </div>
+        </a>
 
         <div class="contact-info">
 
-            <!-- Phone -->
-            <span>
-                <a href="tel:+911234567890">
-                    <i class="fas fa-phone"></i> +91 12345 67890
-                </a>
-            </span>
+            <a href="tel:+919500113637">
+                <i class="fas fa-phone"></i> 95001 13637
+            </a>
 
-            <!-- WhatsApp -->
-            <span>
-                <a href="https://wa.me/919876543210" target="_blank">
-                    <i class="fab fa-whatsapp"></i> +91 98765 43210
-                </a>
-            </span>
+            <a href="https://wa.me/917200055608" target="_blank">
+                <i class="fab fa-whatsapp"></i> 72000 55608
+            </a>
 
-            <!-- Email -->
-            <span>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@prcatering.com"
-                   target="_blank">
-                    <i class="fas fa-envelope"></i> info@prcatering.com
-                </a>
-            </span>
+            <a href="mailto:prcateringservices@gmail.com">
+                <i class="fas fa-envelope"></i>
+                prcateringservices@gmail.com
+            </a>
 
         </div>
 
     </div>
-
-    <!-- Navigation -->
 
     <nav>
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="menu.html" class="active">Menu</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="review.html">Reviews</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
-        <a href="contact.html" class="quote-btn">Get a Quote</a>
     </nav>
 
 </header>
 
-<!-- Page Banner -->
 
-<section class="page-banner">
-    <h1>Our Menu</h1>
-    <p>Fresh • Delicious • Hygienic</p>
+<!-- MENU BANNER -->
+
+<section class="menu-hero">
+    <span class="eyebrow">PR Catering Services</span>
+    <h1>Our Delicious Menu</h1>
+    <p>Traditional Taste • Fresh Ingredients • Made with Care</p>
 </section>
 
-<!-- Food Categories -->
 
-<section class="menu">
+<!-- MENU CONTENT -->
 
-    <h2>Explore Our Menu</h2>
+<main class="food-menu-section">
 
-    <p class="menu-subtitle">
-        Delicious food for every time of the day
-    </p>
+    <div class="food-menu-heading">
+        <span class="small-title">A Feast for Every Occasion</span>
+        <h2>Explore Our Menu</h2>
+        <p>Choose from our delicious vegetarian and non-vegetarian varieties.</p>
+    </div>
 
-    <div class="menu-container">
+    <div class="menu-legend">
+        <span class="legend-item">
+            <span class="legend-dot veg"></span> Vegetarian
+        </span>
 
-        <!-- Breakfast Category -->
+        <span class="legend-item">
+            <span class="legend-dot nonveg"></span> Non-Vegetarian
+        </span>
+    </div>
 
-        <div class="menu-card">
+    <div class="food-menu-grid">
 
-            <img
-                src="images/breakfast.jpg"
-                alt="Breakfast - Idli, Dosa and Vada">
+        <!-- BREAKFAST -->
 
-            <h3><i class="fas fa-mug-hot"></i> Breakfast</h3>
+        <article class="food-menu-card">
 
-            <p>
-                Start your day with delicious idli, dosa, pongal,
-                vada and other South Indian breakfast specials.
-            </p>
+            <div class="food-menu-card-header">
+                <div class="meal-icon">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <h3>Breakfast</h3>
+                <p>Fresh & filling morning favourites</p>
+            </div>
 
-            <a href="breakfast.html" class="menu-btn">
-                View Menu <i class="fas fa-arrow-right"></i>
-            </a>
+            <div class="food-menu-scroll">
 
-        </div>
+                <h4 class="menu-group-title">Vegetarian</h4>
 
-        <!-- Lunch Category -->
+                <ul class="menu-items">
+                    <li><span class="item-name"><span class="food-mark veg"></span>Idly</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Mini Idly with Sambar</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Plain Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Masala Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Ghee Roast</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Onion Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Podi Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Rava Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Pongal</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Poori with Masala</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Chapati with Kurma</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Upma</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Idiyappam</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Appam with Coconut Milk</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Medu Vada</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Masala Vada</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Bonda</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Kesari</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Sambar & Coconut Chutney</span><span class="item-tag veg">VEG</span></li>
+                </ul>
 
-        <div class="menu-card">
+                <h4 class="menu-group-title">Non-Vegetarian</h4>
 
-            <img
-                src="images/lunch.jpg"
-                alt="Lunch - South Indian Meals">
+                <ul class="menu-items">
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Egg Dosa</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Kalakki</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Plain Omelette</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Onion Omelette</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Boiled Egg</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Egg Podimas</span><span class="item-tag nonveg">NON-VEG</span></li>
+                </ul>
 
-            <h3><i class="fas fa-utensils"></i> Lunch</h3>
+            </div>
+        </article>
 
-            <p>
-                Enjoy traditional South Indian meals, chicken biryani,
-                veg fried rice and delicious lunch varieties.
-            </p>
 
-            <a href="lunch.html" class="menu-btn">
-                View Menu <i class="fas fa-arrow-right"></i>
-            </a>
+        <!-- LUNCH -->
 
-        </div>
+        <article class="food-menu-card">
 
-        <!-- Dinner Category -->
+            <div class="food-menu-card-header">
+                <div class="meal-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Lunch</h3>
+                <p>Traditional meals & hearty specials</p>
+            </div>
 
-        <div class="menu-card">
+            <div class="food-menu-scroll">
 
-            <img
-                src="images/dinner.jpg"
-                alt="Dinner - Parotta, Chapati and Curry">
+                <h4 class="menu-group-title">Vegetarian</h4>
 
-            <h3><i class="fas fa-moon"></i> Dinner</h3>
+                <ul class="menu-items">
+                    <li><span class="item-name"><span class="food-mark veg"></span>South Indian Meals</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>White Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Sambar</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Rasam</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Curd & Buttermilk</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Vatha Kuzhambu</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Mor Kuzhambu</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Lemon Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Tomato Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Tamarind Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Curd Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Vegetable Biryani</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Veg Fried Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Paneer Butter Masala</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Potato Fry</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Beans & Carrot Poriyal</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Appalam & Pickle</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Payasam</span><span class="item-tag veg">VEG</span></li>
+                </ul>
 
-            <p>
-                Enjoy tasty parotta, chapati, dosa, noodles
-                and a variety of delicious dinner specials.
-            </p>
+                <h4 class="menu-group-title">Non-Vegetarian</h4>
 
-            <a href="dinner.html" class="menu-btn">
-                View Menu <i class="fas fa-arrow-right"></i>
-            </a>
+                <ul class="menu-items">
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken Biryani</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Mutton Biryani</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken 65</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken Gravy</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Pepper Chicken</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Mutton Curry</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Fish Fry</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Fish Curry</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Prawn Masala</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Egg Masala</span><span class="item-tag nonveg">NON-VEG</span></li>
+                </ul>
 
-        </div>
+            </div>
+        </article>
+
+
+        <!-- DINNER -->
+
+        <article class="food-menu-card">
+
+            <div class="food-menu-card-header">
+                <div class="meal-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h3>Dinner</h3>
+                <p>Delicious evening favourites</p>
+            </div>
+
+            <div class="food-menu-scroll">
+
+                <h4 class="menu-group-title">Vegetarian</h4>
+
+                <ul class="menu-items">
+                    <li><span class="item-name"><span class="food-mark veg"></span>Idly</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Plain Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Masala Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Ghee Roast</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Onion Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Podi Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Kal Dosa</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Parotta</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Kothu Parotta (Veg)</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Chapati & Kurma</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Phulka</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Appam</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Idiyappam</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Veg Noodles</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Veg Fried Rice</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Paneer Butter Masala</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Gobi Manchurian</span><span class="item-tag veg">VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark veg"></span>Coconut & Tomato Chutney</span><span class="item-tag veg">VEG</span></li>
+                </ul>
+
+                <h4 class="menu-group-title">Non-Vegetarian</h4>
+
+                <ul class="menu-items">
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Egg Dosa</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken Kothu Parotta</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Egg Kothu Parotta</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken Fried Rice</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Egg Fried Rice</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken Noodles</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken 65</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Chicken Curry</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Fish Fry</span><span class="item-tag nonveg">NON-VEG</span></li>
+                    <li><span class="item-name"><span class="food-mark nonveg"></span>Prawn Fry</span><span class="item-tag nonveg">NON-VEG</span></li>
+                </ul>
+
+            </div>
+        </article>
 
     </div>
 
-</section>
+    <p class="menu-note">
+        <i class="fas fa-info-circle"></i>
+        Menu items can be customised based on your event, guest count and preferences.
+    </p>
 
-<!-- Footer -->
+</main>
+
+
+<!-- FOOTER -->
 
 <footer>
     <p>© 2026 PR Catering Services. All Rights Reserved.</p>

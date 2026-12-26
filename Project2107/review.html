@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | PR Catering Services</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Serif+Tamil&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .review-hero {
+            background: linear-gradient(rgba(74,7,23,.82), rgba(74,7,23,.82)),
+                        url("images/banner.jpg") center/cover no-repeat;
+            padding: 65px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .review-hero h1 {
+            font-family: 'Playfair Display', serif;
+            color: #D4AF5A;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .review-hero p {
+            font-size: 16px;
+            color: #FFF9F0;
+        }
+
+        .review-section {
+            padding: 60px 7%;
+            background: #FFF9F0;
+        }
+
+        .review-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .review-heading h2 {
+            color: #4A0717;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .review-heading p {
+            color: #666;
+        }
+
+        .review-summary {
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .summary-box {
+            text-align: center;
+            padding: 20px 35px;
+            border: 1px solid #D4AF5A;
+            border-radius: 12px;
+            min-width: 180px;
+        }
+
+        .summary-box h3 {
+            color: #4A0717;
+            font-size: 35px;
+        }
+
+        .summary-box p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stars {
+            color: #D4AF5A;
+            font-size: 21px;
+            letter-spacing: 3px;
+        }
+
+        .review-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .review-form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #ead9b4;
+            box-shadow: 0 5px 20px rgba(74,7,23,.08);
+        }
+
+        .review-form-box h3,
+        .customer-reviews h3 {
+            color: #4A0717;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4A0717;
+            font-weight: 600;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d8c8ad;
+            border-radius: 7px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            background: #fffdf9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #A67C29;
+            box-shadow: 0 0 5px rgba(212,175,90,.3);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .rating-select {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .rating-select button {
+            border: none;
+            background: transparent;
+            color: #ccc;
+            font-size: 30px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .rating-select button.selected {
+            color: #D4AF5A;
+        }
+
+        .submit-review {
+            width: 100%;
+            background: #4A0717;
+            color: #D4AF5A;
+            border: 2px solid #D4AF5A;
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-review:hover {
+            background: #6B1028;
+            color: white;
+        }
+
+        .customer-reviews {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #ead9b4;
+            box-shadow: 0 5px 20px rgba(74,7,23,.08);
+        }
+
+        .review-list {
+            max-height: 570px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .review-card {
+            padding: 18px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eadfc9;
+            background: #fffdf9;
+            border-radius: 8px;
+        }
+
+        .review-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .review-card h4 {
+            color: #4A0717;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .review-card .stars {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .review-card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .review-service {
+            color: #A67C29;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .empty-reviews {
+            text-align: center;
+            padding: 35px 10px;
+            color: #777;
+        }
+
+        .empty-reviews i {
+            font-size: 35px;
+            color: #D4AF5A;
+            margin-bottom: 12px;
+        }
+
+        .success-message {
+            display: none;
+            color: #24733a;
+            background: #eaf7ed;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .review-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .review-hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .review-section {
+                padding: 40px 5%;
+            }
+
+            .review-form-box,
+            .customer-reviews {
+                padding: 20px;
+            }
+
+            .review-heading h2 {
+                font-size: 26px;
+            }
+
+            .summary-box {
+                min-width: 140px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="top-header">
+
+        <a href="index.html" class="logo">
+            <img src="images/PRlogo.png" alt="PR Catering Services Logo">
+
+            <div class="brand-name">
+                <h2>PR CATERING SERVICES</h2>
+                <p>அன்புடன் சமைத்து, மகிழ்வுடன் பரிமாறுகிறோம்</p>
+            </div>
+        </a>
+
+        <div class="contact-info">
+            <a href="tel:+919500113637">
+                <i class="fas fa-phone"></i> 9500113637
+            </a>
+
+            <a href="https://wa.me/917200055608" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+
+            <a href="mailto:prcateringservices@gmail.com">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="review.html" class="active">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="review-hero">
+    <h1>Customer Reviews</h1>
+    <p>Your happiness and satisfaction mean everything to us!</p>
+    <p>உங்கள் அன்பான கருத்துக்களே எங்கள் வளர்ச்சிக்கு ஆதாரம்</p>
+</section>
+
+
+<!-- REVIEW SECTION -->
+<section class="review-section">
+
+    <div class="review-heading">
+        <h2>What Our Customers Say</h2>
+        <p>Share your experience with PR Catering Services.</p>
+    </div>
+
+
+    <!-- REVIEW SUMMARY -->
+    <div class="review-summary">
+
+        <div class="summary-box">
+            <h3 id="averageRating">0.0</h3>
+            <div class="stars" id="averageStars">☆☆☆☆☆</div>
+            <p>Average Rating</p>
+        </div>
+
+        <div class="summary-box">
+            <h3 id="totalReviews">0</h3>
+            <p>Total Customer Reviews</p>
+        </div>
+
+    </div>
+
+
+    <div class="review-layout">
+
+        <!-- REVIEW FORM -->
+        <div class="review-form-box">
+
+            <h3><i class="fas fa-pen-to-square"></i> Write Your Review</h3>
+
+            <div class="success-message" id="successMessage">
+                Thank you! Your review has been submitted successfully.
+            </div>
+
+            <form id="reviewForm">
+
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input type="text" id="customerName"
+                           placeholder="Enter your name" maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceType">Service Used *</label>
+
+                    <select id="serviceType" required>
+                        <option value="">Select your service</option>
+                        <option>Wedding Catering</option>
+                        <option>Birthday Party</option>
+                        <option>Engagement Function</option>
+                        <option>Family Function</option>
+                        <option>Corporate Catering</option>
+                        <option>Other Events</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Rating *</label>
+
+                    <div class="rating-select" id="ratingSelect">
+                        <button type="button" data-rating="1" aria-label="1 star">★</button>
+                        <button type="button" data-rating="2" aria-label="2 stars">★</button>
+                        <button type="button" data-rating="3" aria-label="3 stars">★</button>
+                        <button type="button" data-rating="4" aria-label="4 stars">★</button>
+                        <button type="button" data-rating="5" aria-label="5 stars">★</button>
+                    </div>
+
+                    <input type="hidden" id="ratingValue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewMessage">Your Experience *</label>
+
+                    <textarea id="reviewMessage"
+                              placeholder="Tell us about your food and service experience..."
+                              maxlength="1000" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-review">
+                    <i class="fas fa-paper-plane"></i> Submit Review
+                </button>
+
+            </form>
+        </div>
+
+
+        <!-- CUSTOMER REVIEWS -->
+        <div class="customer-reviews">
+
+            <h3><i class="fas fa-comments"></i> Customer Feedback</h3>
+
+            <div class="review-list" id="reviewList">
+
+                <div class="empty-reviews">
+                    <i class="fas fa-star"></i>
+                    <p>No reviews yet.</p>
+                    <p>Be the first to share your experience!</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background:#4A0717; color:#FFF9F0; text-align:center; padding:25px 15px;">
+    <h3 style="color:#D4AF5A; margin-bottom:8px;">PR CATERING SERVICES</h3>
+    <p>Delicious Food | Quality Service | Happy Customers</p>
+    <p style="margin-top:10px;">© 2026 PR Catering Services. All Rights Reserved.</p>
+</footer>
+
+
+<!-- REVIEW JAVASCRIPT -->
+<script>
+    const reviewForm = document.getElementById("reviewForm");
+    const ratingButtons = document.querySelectorAll("#ratingSelect button");
+    const ratingValue = document.getElementById("ratingValue");
+
+    const reviewList = document.getElementById("reviewList");
+    const successMessage = document.getElementById("successMessage");
+
+    let selectedRating = 0;
+
+    // STAR RATING
+    ratingButtons.forEach(button => {
+        button.addEventListener("click", function () {
+
+            selectedRating = Number(this.dataset.rating);
+            ratingValue.value = selectedRating;
+
+            ratingButtons.forEach(star => {
+                const value = Number(star.dataset.rating);
+                star.classList.toggle("selected", value <= selectedRating);
+            });
+        });
+    });
+
+
+    // LOAD REVIEWS
+    function getReviews() {
+        try {
+            return JSON.parse(localStorage.getItem("prCateringReviews")) || [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+
+    // DISPLAY REVIEWS
+    function displayReviews() {
+
+        const reviews = getReviews();
+
+        reviewList.innerHTML = "";
+
+        if (reviews.length === 0) {
+
+            reviewList.innerHTML = `
+                <div class="empty-reviews">
+                    <i class="fas fa-star"></i>
+                    <p>No reviews yet.</p>
+                    <p>Be the first to share your experience!</p>
+                </div>
+            `;
+
+        } else {
+
+            reviews.slice().reverse().forEach(review => {
+
+                const card = document.createElement("div");
+                card.className = "review-card";
+
+                const name = document.createElement("h4");
+                name.textContent = review.name;
+
+                const stars = document.createElement("div");
+                stars.className = "stars";
+                stars.textContent = "★".repeat(review.rating) +
+                                    "☆".repeat(5 - review.rating);
+
+                const service = document.createElement("div");
+                service.className = "review-service";
+                service.textContent = review.service;
+
+                const message = document.createElement("p");
+                message.textContent = review.message;
+
+                const date = document.createElement("div");
+                date.className = "review-date";
+                date.textContent = review.date;
+
+                card.append(name, stars, service, message, date);
+                reviewList.appendChild(card);
+            });
+        }
+
+        updateSummary(reviews);
+    }
+
+
+    // UPDATE RATING SUMMARY
+    function updateSummary(reviews) {
+
+        const total = reviews.length;
+
+        const average = total
+            ? reviews.reduce((sum, review) => sum + review.rating, 0) / total
+            : 0;
+
+        document.getElementById("totalReviews").textContent = total;
+        document.getElementById("averageRating").textContent =
+            average.toFixed(1);
+
+        const roundedRating = Math.round(average);
+
+        document.getElementById("averageStars").textContent =
+            "★".repeat(roundedRating) +
+            "☆".repeat(5 - roundedRating);
+    }
+
+
+    // SUBMIT REVIEW
+    reviewForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("customerName").value.trim();
+        const service = document.getElementById("serviceType").value;
+        const message = document.getElementById("reviewMessage").value.trim();
+
+        if (!name || !service || !message || selectedRating === 0) {
+            alert("Please fill all fields and select your star rating.");
+            return;
+        }
+
+        const reviews = getReviews();
+
+        const newReview = {
+            name: name,
+            service: service,
+            rating: selectedRating,
+            message: message,
+            date: new Date().toLocaleDateString("en-IN")
+        };
+
+        reviews.push(newReview);
+
+        try {
+            localStorage.setItem("prCateringReviews", JSON.stringify(reviews));
+        } catch (error) {
+            alert("Unable to save your review in this browser.");
+            return;
+        }
+
+        displayReviews();
+
+        reviewForm.reset();
+
+        selectedRating = 0;
+        ratingValue.value = "";
+
+        ratingButtons.forEach(star => {
+            star.classList.remove("selected");
+        });
+
+        successMessage.style.display = "block";
+
+        setTimeout(() => {
+            successMessage.style.display = "none";
+        }, 4000);
+
+    });
+
+
+    // INITIAL LOAD
+    displayReviews();
+
+</script>
+
+</body>
+</html>
