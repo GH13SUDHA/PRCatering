@@ -1,6 +1,25 @@
+
 /* ========================================
-   GLOBAL STYLES
+   PR CATERING SERVICES
+   PREMIUM WEBSITE STYLESHEET
+   Theme: Burgundy | Royal Gold | Ivory
 ======================================== */
+
+/* GLOBAL COLOURS */
+
+:root {
+    --primary: #4A0717;
+    --secondary: #6B1028;
+    --gold: #D4AF5A;
+    --gold-dark: #A67C29;
+    --ivory: #FFF9F0;
+    --white: #FFFFFF;
+    --text: #333333;
+    --muted: #666666;
+    --shadow: 0 5px 20px rgba(74, 7, 23, 0.10);
+}
+
+/* GLOBAL STYLES */
 
 * {
     margin: 0;
@@ -9,47 +28,71 @@
     font-family: 'Poppins', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #ffffff;
-    color: #333;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
 img {
     max-width: 100%;
+    display: block;
+}
+
+a {
+    transition: 0.3s ease;
 }
 
 /* ========================================
    HEADER
 ======================================== */
 
+header {
+    width: 100%;
+    background: var(--primary);
+}
+
+/* TOP HEADER */
+
 .top-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 80px;
-    background: #ffffff;
+    padding: 12px 6%;
+    min-height: 110px;
     gap: 25px;
 }
 
-.logo h1 {
-    color: darkred;
-    font-size: 42px;
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
-.logo h2 {
-    color: darkred;
-    font-size: 32px;
+.logo img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #D4AF5A;
+    display: block;
 }
 
-.logo span {
-    font-size: 20px;
-    font-weight: 600;
-}
+/* CONTACT INFORMATION */
 
 .contact-info {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: flex-end;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
@@ -58,23 +101,22 @@ img {
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    color: #333;
-    font-size: 16px;
+    color: var(--white);
+    font-size: 13px;
     font-weight: 500;
-    transition: 0.3s ease;
 }
 
 .contact-info a:hover {
-    color: #8B0000;
+    color: var(--gold);
 }
 
 .contact-info i {
-    color: #8B0000;
-    font-size: 18px;
+    color: var(--gold);
+    font-size: 16px;
 }
 
 .contact-info a:hover i {
-    color: #25D366;
+    color: var(--white);
 }
 
 /* ========================================
@@ -82,49 +124,64 @@ img {
 ======================================== */
 
 nav {
-    background: #7b0000;
+    background: var(--ivory);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 80px;
+    padding: 15px 6%;
     gap: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 nav ul {
     display: flex;
     list-style: none;
-    gap: 30px;
+    gap: 32px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
-nav a {
-    color: #ffffff;
+nav ul li a {
+    color: var(--primary);
     text-decoration: none;
+    font-size: 14px;
     font-weight: 500;
-    transition: 0.3s ease;
+    position: relative;
 }
 
-nav a:hover,
-nav a.active {
-    color: gold;
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--gold-dark);
 }
 
-nav button,
+nav ul li a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    bottom: -8px;
+    left: 0;
+}
+
+/* QUOTE BUTTON */
+
 .quote-btn {
-    background: gold;
-    color: #222;
-    border: none;
-    padding: 12px 25px;
-    font-size: 15px;
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+    padding: 12px 24px;
+    font-size: 13px;
     border-radius: 5px;
-    cursor: pointer;
-    font-weight: 600;
     text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .quote-btn:hover {
-    background: #ffd700;
-    color: #000;
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--primary);
 }
 
 /* ========================================
@@ -132,55 +189,163 @@ nav button,
 ======================================== */
 
 .hero {
-    min-height: 85vh;
-    background: url("../images/banner.jpg");
+    min-height: 570px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(42, 3, 16, 0.90),
+            rgba(42, 3, 16, 0.45)
+        ),
+        url("../images/banner.jpg");
+
     background-size: cover;
     background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
 }
 
+/* HERO CONTENT */
+
+.hero-content,
 .overlay {
-    background: rgba(0, 0, 0, 0.60);
+    max-width: 750px;
+    color: var(--white);
+}
+
+/* OLD OVERLAY SUPPORT */
+
+.overlay {
     width: 100%;
-    min-height: 85vh;
-    color: white;
+    min-height: 430px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 40px 100px;
 }
 
+/* WELCOME TEXT */
+
+.welcome-text {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* HERO HEADING */
+
+.hero h1,
 .overlay h1 {
-    font-size: 65px;
+    color: var(--white);
+    font-size: 52px;
+    line-height: 1.3;
+    margin: 20px 0;
+    font-weight: 700;
 }
 
+.hero h1 span,
 .overlay h2 {
-    font-size: 55px;
-    color: gold;
-    margin-bottom: 20px;
+    color: var(--gold);
 }
 
+/* HERO PARAGRAPH */
+
+.hero p,
 .overlay p {
     max-width: 650px;
-    line-height: 32px;
-    font-size: 20px;
-    margin-bottom: 35px;
+    color: #F5EDE5;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
 }
 
-.buttons a {
+/* HERO BUTTONS */
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.buttons a,
+.buttons button {
     display: inline-block;
     text-decoration: none;
-    color: white;
-    border: 2px solid gold;
-    padding: 15px 35px;
-    margin-right: 20px;
-    margin-bottom: 10px;
-    border-radius: 6px;
-    transition: 0.3s;
+    padding: 14px 25px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.buttons a:hover {
-    background: gold;
-    color: black;
+/* PRIMARY BUTTON */
+
+.primary-btn {
+    background: var(--gold);
+    color: var(--primary);
+    border: 1px solid var(--gold);
+}
+
+.primary-btn:hover {
+    background: var(--white);
+    border-color: var(--white);
+}
+
+/* SECONDARY BUTTON */
+
+.secondary-btn {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--gold);
+}
+
+.secondary-btn:hover {
+    background: var(--gold);
+    color: var(--primary);
+}
+
+/* OLD HERO BUTTON SUPPORT */
+
+.overlay .buttons a {
+    border: 1px solid var(--gold);
+    color: var(--white);
+}
+
+.overlay .buttons a:hover {
+    background: var(--gold);
+    color: var(--primary);
+}
+
+/* ========================================
+   INTRODUCTION SECTION
+======================================== */
+
+.intro {
+    padding: 75px 8%;
+    text-align: center;
+    background: var(--ivory);
+}
+
+.section-tag {
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.intro h2 {
+    color: var(--primary);
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.intro p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
 }
 
 /* ========================================
@@ -189,8 +354,12 @@ nav button,
 
 .about-banner {
     min-height: 250px;
-    background: #7b0000;
-    color: white;
+    background:
+        linear-gradient(
+            rgba(74, 7, 23, 0.92),
+            rgba(74, 7, 23, 0.92)
+        );
+    color: var(--white);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -200,14 +369,15 @@ nav button,
 }
 
 .about-banner h1 {
-    font-size: 48px;
+    font-size: 45px;
     margin-bottom: 10px;
+    color: var(--gold);
 }
 
 .about {
     display: flex;
-    padding: 80px;
-    gap: 60px;
+    padding: 75px 8%;
+    gap: 55px;
     align-items: center;
 }
 
@@ -220,147 +390,147 @@ nav button,
 .about-image img {
     width: 100%;
     border-radius: 12px;
-    display: block;
+    box-shadow: var(--shadow);
 }
 
 .about-content h2 {
-    font-size: 38px;
+    font-size: 35px;
     margin-bottom: 20px;
-    color: #7b0000;
+    color: var(--primary);
 }
 
 .about-content p {
-    font-size: 17px;
-    line-height: 32px;
-    margin-bottom: 20px;
-    color: #555;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    color: var(--muted);
 }
 
 .about-points {
-    margin: 30px 0;
+    margin: 25px 0;
 }
 
 .about-points div {
     margin-bottom: 15px;
-    font-size: 18px;
+    font-size: 15px;
 }
 
 .about-points i {
-    color: green;
+    color: var(--gold-dark);
     margin-right: 10px;
 }
 
 .about-btn {
     display: inline-block;
-    padding: 15px 35px;
-    background: #7b0000;
-    color: white;
+    padding: 13px 28px;
+    background: var(--primary);
+    color: var(--white);
     text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+    border-radius: 5px;
+    font-weight: 600;
 }
 
 .about-btn:hover {
-    background: #a52a2a;
+    background: var(--gold);
+    color: var(--primary);
 }
 
 /* ========================================
-   PAGE BANNER
+   COMMON PAGE BANNER
 ======================================== */
 
 .page-banner {
-    background: #7b0000;
-    color: white;
+    background: var(--primary);
+    color: var(--white);
     text-align: center;
-    padding: 70px 20px;
+    padding: 65px 20px;
 }
 
 .page-banner h1 {
-    font-size: 48px;
-    margin-bottom: 10px;
+    color: var(--gold);
+    font-size: 42px;
+    margin-bottom: 12px;
 }
 
 .page-banner p {
-    font-size: 18px;
+    font-size: 16px;
+    color: var(--ivory);
 }
 
 /* ========================================
-   MENU PAGE - BREAKFAST, LUNCH, DINNER
+   MENU PAGE
 ======================================== */
 
 .menu {
-    padding: 50px 8%;
+    padding: 60px 8%;
     text-align: center;
-    background: #fffaf3;
+    background: var(--ivory);
 }
 
 .menu h2 {
-    text-align: center;
-    color: #7b0000;
+    color: var(--primary);
     font-size: 32px;
     margin-bottom: 10px;
 }
 
 .menu-subtitle {
-    color: #555;
-    font-size: 17px;
+    color: var(--muted);
+    font-size: 15px;
     margin-bottom: 35px;
 }
 
 .menu-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
+    gap: 28px;
 }
 
 .menu-card {
-    background: #ffffff;
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow);
     padding-bottom: 25px;
-    transition: transform 0.3s ease;
+    transition: 0.3s ease;
 }
 
 .menu-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
 }
 
 .menu-card img {
     width: 100%;
-    height: 250px;
+    height: 240px;
     object-fit: cover;
-    display: block;
 }
 
 .menu-card h3 {
-    color: #7b0000;
-    font-size: 25px;
+    color: var(--primary);
+    font-size: 23px;
     margin: 20px 0 10px;
 }
 
 .menu-card p {
-    color: #555;
-    font-size: 15px;
-    line-height: 1.6;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
     padding: 0 15px;
-    min-height: 48px;
 }
 
 .menu-btn {
     display: inline-block;
-    margin-top: 15px;
-    padding: 12px 25px;
-    background: #7b0000;
-    color: #ffffff;
+    margin-top: 18px;
+    padding: 11px 24px;
+    background: var(--primary);
+    color: var(--white);
     text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+    border-radius: 5px;
+    font-weight: 600;
 }
 
 .menu-btn:hover {
-    background: #a52a2a;
-    color: gold;
+    background: var(--gold);
+    color: var(--primary);
 }
 
 /* ========================================
@@ -368,20 +538,20 @@ nav button,
 ======================================== */
 
 .breakfast-section {
-    background: #fffaf3;
-    padding: 50px 8%;
+    background: var(--ivory);
+    padding: 55px 8%;
     text-align: center;
 }
 
 .breakfast-section h2 {
-    color: #7b0000;
+    color: var(--primary);
     font-size: 32px;
     margin-bottom: 10px;
 }
 
 .breakfast-section .subtitle {
-    color: #555;
-    font-size: 17px;
+    color: var(--muted);
+    font-size: 15px;
     margin-bottom: 35px;
 }
 
@@ -391,32 +561,31 @@ nav button,
     gap: 25px;
 }
 
+/* FOOD CARDS */
+
 .food-card {
-    background: #ffffff;
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-    transition: transform 0.3s ease;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
 }
 
 .food-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
 }
 
 .food-card img {
     width: 100%;
     height: 220px;
     object-fit: cover;
-    display: block;
 }
 
 .food-card h3 {
-    color: #7b0000;
-    background: #ffffff;
-    font-size: 21px;
+    color: var(--primary);
+    font-size: 20px;
     padding: 18px 10px;
-    margin: 0;
-    border-bottom: 3px solid gold;
+    border-bottom: 3px solid var(--gold);
 }
 
 /* ========================================
@@ -424,15 +593,15 @@ nav button,
 ======================================== */
 
 .lunch-section {
-    background: #fffaf3;
-    padding: 50px 8%;
+    background: var(--ivory);
+    padding: 55px 8%;
     text-align: center;
 }
 
 .lunch-section h2 {
-    color: #7b0000;
+    color: var(--primary);
     font-size: 32px;
-    margin-bottom: 10px;
+    margin-bottom: 25px;
 }
 
 .lunch-container {
@@ -442,30 +611,28 @@ nav button,
 }
 
 .lunch-card {
-    background: #ffffff;
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-    transition: transform 0.3s ease;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
 }
 
 .lunch-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
 }
 
 .lunch-card img {
     width: 100%;
     height: 220px;
     object-fit: cover;
-    display: block;
 }
 
 .lunch-card h3 {
-    color: #7b0000;
-    font-size: 21px;
+    color: var(--primary);
+    font-size: 20px;
     padding: 18px 10px;
-    margin: 0;
-    border-bottom: 3px solid gold;
+    border-bottom: 3px solid var(--gold);
 }
 
 /* ========================================
@@ -473,15 +640,15 @@ nav button,
 ======================================== */
 
 .dinner-section {
-    background: #fffaf3;
-    padding: 50px 8%;
+    background: var(--ivory);
+    padding: 55px 8%;
     text-align: center;
 }
 
 .dinner-section h2 {
-    color: #7b0000;
+    color: var(--primary);
     font-size: 32px;
-    margin-bottom: 10px;
+    margin-bottom: 25px;
 }
 
 .dinner-container {
@@ -491,30 +658,28 @@ nav button,
 }
 
 .dinner-card {
-    background: #ffffff;
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-    transition: transform 0.3s ease;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
 }
 
 .dinner-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
 }
 
 .dinner-card img {
     width: 100%;
     height: 220px;
     object-fit: cover;
-    display: block;
 }
 
 .dinner-card h3 {
-    color: #7b0000;
-    font-size: 21px;
+    color: var(--primary);
+    font-size: 20px;
     padding: 18px 10px;
-    margin: 0;
-    border-bottom: 3px solid gold;
+    border-bottom: 3px solid var(--gold);
 }
 
 /* ========================================
@@ -523,28 +688,29 @@ nav button,
 
 .accordion {
     width: 100%;
-    background: #8B0000;
-    color: #ffffff;
-    padding: 18px;
-    font-size: 20px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 17px;
+    font-size: 17px;
     text-align: left;
     border: none;
     cursor: pointer;
     margin-top: 15px;
-    border-radius: 8px;
+    border-radius: 6px;
     transition: 0.3s;
 }
 
 .accordion:hover,
 .accordion.active {
-    background: #a52a2a;
+    background: var(--secondary);
+    color: var(--gold);
 }
 
 .panel {
     display: none;
-    background: #ffffff;
+    background: var(--white);
     padding: 20px;
-    border: 1px solid #ddd;
+    border: 1px solid #E8DCCB;
     border-top: none;
     border-radius: 0 0 8px 8px;
 }
@@ -555,22 +721,25 @@ nav button,
 }
 
 .panel ul li {
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+    border-bottom: 1px solid #EEE5D9;
+    color: var(--text);
 }
 
 .book-btn {
     margin-top: 20px;
-    background: #8B0000;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--white);
     border: none;
     padding: 12px 25px;
-    border-radius: 6px;
+    border-radius: 5px;
     cursor: pointer;
+    font-weight: 600;
 }
 
 .book-btn:hover {
-    background: #a52a2a;
+    background: var(--gold);
+    color: var(--primary);
 }
 
 /* ========================================
@@ -578,15 +747,16 @@ nav button,
 ======================================== */
 
 footer {
-    background: #7b0000;
-    color: #ffffff;
+    background: var(--primary);
+    color: var(--white);
     text-align: center;
-    padding: 20px;
-    margin-top: 50px;
+    padding: 25px 15px;
+    margin-top: 40px;
+    border-top: 3px solid var(--gold);
 }
 
 footer p {
-    font-size: 15px;
+    font-size: 14px;
 }
 
 /* ========================================
@@ -596,36 +766,32 @@ footer p {
 @media (max-width: 1024px) {
 
     .top-header {
-        padding: 20px 30px;
-    }
-
-    nav {
-        padding: 15px 30px;
-    }
-
-    nav ul {
-        gap: 18px;
+        padding: 15px 4%;
     }
 
     .contact-info {
         gap: 15px;
     }
 
+    nav {
+        padding: 15px 4%;
+    }
+
+    nav ul {
+        gap: 20px;
+    }
+
     .about {
-        padding: 50px 30px;
-        gap: 35px;
+        padding: 50px 5%;
+        gap: 30px;
     }
 
-    .overlay {
-        padding: 40px 50px;
+    .hero {
+        padding: 60px 6%;
     }
 
-    .overlay h1 {
-        font-size: 52px;
-    }
-
-    .overlay h2 {
-        font-size: 42px;
+    .hero h1 {
+        font-size: 44px;
     }
 
     .menu-container,
@@ -645,70 +811,80 @@ footer p {
     .top-header {
         flex-direction: column;
         text-align: center;
-        padding: 20px;
+        padding: 15px 20px;
     }
 
-    .logo h1 {
-        font-size: 30px;
-    }
-
-    .logo h2 {
-        font-size: 27px;
+    .logo img {
+        width: 100px;
+        height: 100px;
     }
 
     .contact-info {
         flex-direction: column;
+        justify-content: center;
         gap: 12px;
     }
 
     nav {
         flex-direction: column;
         padding: 20px;
-        gap: 20px;
+        gap: 25px;
     }
 
     nav ul {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 15px 20px;
+        gap: 18px 22px;
     }
 
-    .hero,
-    .overlay {
-        min-height: 70vh;
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 25px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.8;
     }
 
     .overlay {
-        padding: 40px 25px;
+        min-height: 400px;
     }
 
     .overlay h1 {
-        font-size: 38px;
+        font-size: 36px;
     }
 
     .overlay h2 {
-        font-size: 32px;
+        font-size: 30px;
     }
 
     .overlay p {
-        width: auto;
-        font-size: 16px;
-        line-height: 27px;
+        font-size: 14px;
+        line-height: 1.8;
     }
 
     .about {
         flex-direction: column;
         padding: 40px 20px;
-        gap: 30px;
     }
 
     .about-content h2 {
-        font-size: 30px;
+        font-size: 29px;
     }
 
     .about-banner h1,
     .page-banner h1 {
-        font-size: 36px;
+        font-size: 34px;
     }
 
     .menu,
@@ -733,20 +909,16 @@ footer p {
         height: 170px;
     }
 
-    .menu-card h3,
-    .food-card h3,
-    .lunch-card h3,
-    .dinner-card h3 {
-        font-size: 18px;
+    .buttons {
+        gap: 12px;
     }
 
-    .menu-card p {
-        font-size: 14px;
+    .intro {
+        padding: 50px 20px;
     }
 
-    .buttons a {
-        margin-right: 8px;
-        padding: 12px 20px;
+    .intro h2 {
+        font-size: 27px;
     }
 }
 
@@ -756,12 +928,48 @@ footer p {
 
 @media (max-width: 480px) {
 
-    nav ul {
-        gap: 12px 15px;
+    .contact-info a {
+        font-size: 12px;
     }
 
-    nav a {
-        font-size: 14px;
+    nav ul {
+        gap: 15px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .quote-btn {
+        padding: 11px 20px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .welcome-text {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buttons a {
+        text-align: center;
+        width: 100%;
     }
 
     .menu-container,
@@ -782,19 +990,11 @@ footer p {
     .breakfast-section h2,
     .lunch-section h2,
     .dinner-section h2 {
-        font-size: 27px;
+        font-size: 26px;
     }
 
     .page-banner {
         padding: 45px 15px;
-    }
-
-    .overlay h1 {
-        font-size: 32px;
-    }
-
-    .overlay h2 {
-        font-size: 28px;
     }
 
     .about {
@@ -802,12 +1002,798 @@ footer p {
     }
 
     .about-content p {
-        font-size: 15px;
-        line-height: 27px;
+        font-size: 14px;
+        line-height: 1.8;
     }
 
-    .buttons a {
-        display: inline-block;
-        margin-bottom: 15px;
+    .intro h2 {
+        font-size: 24px;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* BOOKING POPUP OVERLAY */
+
+.booking-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 0, 8, 0.75);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.booking-overlay.active {
+    display: flex;
+}
+
+/* POPUP BOX */
+
+.booking-popup {
+    position: relative;
+    background: #FFF9F0;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 15px;
+    border-top: 5px solid #D4AF5A;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    animation: popupOpen 0.3s ease;
+}
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CLOSE BUTTON */
+
+.popup-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: #4A0717;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* POPUP HEADING */
+
+.popup-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.popup-heading span {
+    color: #A67C29;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.popup-heading h2 {
+    color: #4A0717;
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.popup-heading p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    color: #4A0717;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDCEB8;
+    border-radius: 6px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #D4AF5A;
+    box-shadow: 0 0 0 2px rgba(212,175,90,0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+/* SUBMIT BUTTON */
+
+.popup-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #4A0717;
+    color: #D4AF5A;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup-submit:hover {
+    background: #6B1028;
+}
+
+/* SUCCESS MESSAGE */
+
+.booking-success {
+    display: none;
+    text-align: center;
+    padding: 25px 5px;
+}
+
+.booking-success h2 {
+    color: #4A0717;
+    margin-bottom: 12px;
+}
+
+.booking-success p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.booking-success button {
+    background: #4A0717;
+    color: #D4AF5A;
+    border: none;
+    padding: 11px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .booking-popup {
+        padding: 30px 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .popup-heading h2 {
+        font-size: 23px;
+    }
+
+
+}
+
+/* BRAND NAME BESIDE THE ROUND LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid var(--gold);
+    display: block;
+}
+
+.brand-name h2 {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+}
+
+.brand-name p {
+    color: var(--ivory);
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* TAMIL TAGLINE UNDER THE HERO HEADING */
+.tamil-tagline {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 12px 0 18px;
+}
+
+/* RESPONSIVE BRAND AND TAGLINE */
+@media (max-width: 768px) {
+    .logo img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .brand-name h2 {
+        font-size: 17px;
+    }
+
+    .brand-name p {
+        font-size: 11px;
+    }
+
+    .tamil-tagline {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .brand-name h2 {
+        font-size: 15px;
+    }
+
+    .brand-name p {
+        font-size: 10px;
+    }
+
+    .tamil-tagline {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+}
+
+/* ========================================
+   ABOUT PAGE - TRADITIONAL SOUTH INDIAN STYLE
+   ======================================== */
+
+.about-hero {
+    min-height: 260px;
+    background:
+        linear-gradient(90deg, rgba(42, 3, 16, 0.94), rgba(42, 3, 16, 0.60)),
+        url("../images/banner.jpg") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.about-small-title {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.about-hero h1 {
+    color: var(--ivory);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 48px;
+    margin: 8px 0 12px;
+}
+
+.about-hero p {
+    color: var(--ivory);
+    font-size: 14px;
+    margin: 0;
+}
+
+.about-hero p i {
+    color: var(--gold);
+    margin: 0 8px;
+}
+
+.about-modern {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 75px 7%;
+    background: var(--ivory);
+}
+
+.about-modern .about-image-creative {
+    flex: 0 0 42%;
+    min-width: 0;
+    position: relative;
+    padding: 10px;
+}
+
+.about-image-creative::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--gold);
+    border-radius: 48% 48% 16px 16px;
+    transform: rotate(-3deg);
+}
+
+.about-image-creative img {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid var(--white);
+    border-radius: 48% 48% 16px 16px;
+    box-shadow: 0 12px 30px rgba(74, 7, 23, 0.18);
+}
+
+.image-caption {
+    position: absolute;
+    z-index: 1;
+    left: 25px;
+    right: 25px;
+    bottom: 28px;
+    padding: 13px 12px;
+    border-radius: 5px;
+    background: rgba(74, 7, 23, 0.92);
+    color: var(--ivory);
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.image-caption i {
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+.about-modern .about-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.about-modern .section-tag {
+    display: inline-block;
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.about-modern .about-content h2 {
+    color: var(--primary);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 35px;
+    line-height: 1.35;
+    margin: 0 0 22px;
+}
+
+.about-modern .about-content h2 span {
+    color: var(--gold-dark);
+}
+
+.about-modern .about-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-modern .about-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin: 26px 0;
+}
+
+.about-modern .about-feature-grid div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 112px;
+    margin: 0;
+    padding: 16px 10px;
+    border: 1px solid #E5C77F;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--primary);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-modern .about-feature-grid div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(74, 7, 23, 0.10);
+}
+
+.about-modern .about-feature-grid i {
+    color: var(--gold-dark);
+    font-size: 25px;
+    margin: 0;
+}
+
+.about-modern .about-feature-grid strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.about-modern .about-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 27px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.about-modern .about-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--primary);
+}
+
+@media (max-width: 1024px) {
+    .about-modern {
+        gap: 35px;
+        padding: 60px 5%;
+    }
+    .about-modern .about-image-creative {
+        flex-basis: 40%;
+    }
+    .about-image-creative img {
+        height: 460px;
+    }
+    .about-modern .about-content h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-modern {
+        flex-direction: column;
+        gap: 35px;
+        padding: 45px 22px;
+    }
+    .about-modern .about-image-creative {
+        width: min(100%, 480px);
+        flex: auto;
+    }
+    .about-image-creative img {
+        height: 430px;
+    }
+    .about-modern .about-content h2 {
+        font-size: 29px;
+    }
+    .about-hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero {
+        min-height: 210px;
+    }
+    .about-hero h1 {
+        font-size: 32px;
+    }
+    .about-small-title {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+    }
+    .about-modern {
+        padding: 35px 17px;
+    }
+    .about-image-creative img {
+        height: 340px;
+    }
+    .about-modern .about-content h2 {
+        font-size: 25px;
+    }
+    .about-modern .about-feature-grid {
+        gap: 9px;
+    }
+    .about-modern .about-feature-grid div {
+        min-height: 100px;
+        padding: 12px 7px;
+    }
+    .about-modern .about-feature-grid strong {
+        font-size: 12px;
+    }
+    .about-modern .about-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+/* =========================================================
+   PR CATERING SERVICES - ABOUT PAGE FINAL OVERRIDES
+   These rules are scoped to the About page and do not change
+   the Home, Menu, Breakfast, Lunch, Dinner or Booking pages.
+   ========================================================= */
+
+body:has(.about-page) {
+    background: var(--ivory);
+}
+
+.about-page {
+    min-height: 100vh;
+    padding: 55px 8%;
+    background:
+        linear-gradient(rgba(255, 249, 240, 0.86), rgba(255, 249, 240, 0.86)),
+        url("../images/aboutpic.png") center center / cover no-repeat;
+    background-attachment: fixed;
+}
+
+.about-page .about-heading {
+    text-align: center;
+    margin: 0 auto 42px;
+}
+
+.about-page .about-heading h1 {
+    color: var(--primary);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 45px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.about-page .about-heading p {
+    color: var(--gold-dark);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 22px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.about-page .about-heading span {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.about-page .about-content {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    flex: initial;
+}
+
+.about-page .about-subtitle {
+    display: block;
+    color: var(--gold-dark);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.about-page .about-content h2 {
+    color: var(--primary);
+    font-size: 35px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+.about-page .about-content h2 span {
+    display: block;
+    color: var(--gold-dark);
+}
+
+.about-page .about-content h3 {
+    color: var(--secondary);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.9;
+    margin: 0 0 20px;
+}
+
+.about-page .about-content p {
+    color: #444444;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0 0 17px;
+    text-align: justify;
+}
+
+.about-page .about-content p.tamil-content {
+    color: #555555;
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 14px;
+    line-height: 2.2;
+    text-align: left;
+}
+
+.about-page .about-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 35px;
+    margin-top: 26px;
+}
+
+.about-page .about-points div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.about-page .about-points i {
+    color: var(--gold-dark);
+    font-size: 17px;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.about-page .about-points span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.about-page .about-points strong {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.about-page .about-points small {
+    color: var(--muted);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+body:has(.about-page) footer {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .about-page {
+        padding: 42px 6%;
+        background-attachment: scroll;
+    }
+
+    .about-page .about-heading {
+        margin-bottom: 32px;
+    }
+
+    .about-page .about-heading h1 {
+        font-size: 36px;
+    }
+
+    .about-page .about-heading p {
+        font-size: 19px;
+    }
+
+    .about-page .about-content h2 {
+        font-size: 29px;
+    }
+
+    .about-page .about-content h3 {
+        font-size: 17px;
+    }
+
+    .about-page .about-points {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-page {
+        padding: 34px 5%;
+    }
+
+    .about-page .about-heading h1 {
+        font-size: 32px;
+    }
+
+    .about-page .about-heading p {
+        font-size: 18px;
+    }
+
+    .about-page .about-heading span {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .about-page .about-content h2 {
+        font-size: 25px;
+    }
+
+    .about-page .about-content h3 {
+        font-size: 16px;
+    }
+
+    .about-page .about-content p {
+        font-size: 13px;
+        line-height: 1.9;
+        text-align: left;
+    }
+
+    .about-page .about-content p.tamil-content {
+        font-size: 13px;
+    }
+
+    .about-page .about-points strong {
+        font-size: 12px;
+    }
+
+    .about-page .about-points small {
+        font-size: 11px;
     }
 }
